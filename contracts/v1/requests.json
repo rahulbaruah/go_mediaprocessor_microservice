@@ -1,0 +1,52 @@
+[
+  {
+    "name": "video with custom poster", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "productId": 42,
+      "source": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/source.mp4", "versionId": "video-version" },
+      "poster": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/poster.jpg", "versionId": "poster-version" }
+    }
+  },
+  {
+    "name": "video with generated poster", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "productId": 42,
+      "source": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/source.mp4", "versionId": "video-version" }
+    }
+  },
+  {
+    "name": "variant image", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "f174af18-261c-4c54-9413-b56e612803ac", "operation": "product_image", "productId": 42, "variantId": 9,
+      "source": { "key": "staging/products/42/f174af18-261c-4c54-9413-b56e612803ac/source.PNG", "versionId": "image-version" }
+    }
+  },
+  {
+    "name": "poster only", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "ef144074-0956-49e1-9fbe-a33014968651", "operation": "product_video_poster", "productId": 42,
+      "source": { "key": "staging/products/42/ef144074-0956-49e1-9fbe-a33014968651/source.webp", "versionId": "poster-version" }
+    }
+  },
+  {
+    "name": "variant on video", "valid": false,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "productId": 42, "variantId": 9,
+      "source": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/source.mp4", "versionId": "video-version" }
+    }
+  },
+  {
+    "name": "null staging version", "valid": false,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_image", "productId": 42,
+      "source": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/source.png", "versionId": "null" }
+    }
+  },
+  {
+    "name": "traversal", "valid": false,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "productId": 42,
+      "source": { "key": "staging/products/42/d02aa1f3-069c-462a-b311-b620ad332f90/../source.mp4", "versionId": "video-version" }
+    }
+  }
+]

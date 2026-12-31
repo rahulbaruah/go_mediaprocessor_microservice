@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/processor
+*.test
+coverage.out
+.env
+.env.*
+!.env.example

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product media invocation result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "success"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "jobId": { "type": "string", "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$" },
+    "operation": { "enum": ["product_video", "product_image", "product_video_poster"] },
+    "success": { "type": "boolean" },
+    "result": { "type": "object" },
+    "error": { "$ref": "#/$defs/error" }
+  },
+  "if": { "properties": { "success": { "const": true } } },
+  "then": {
+    "required": ["jobId", "operation", "result"],
+    "not": { "required": ["error"] },
+    "allOf": [
+      {
+        "if": { "properties": { "operation": { "const": "product_video" } } },
+        "then": {
+          "properties": { "result": {
+            "additionalProperties": false,
+            "required": ["video", "posters", "posterSource"],
+            "properties": {
+              "video": { "$ref": "#/$defs/asset", "properties": {
+                "mimeType": { "const": "video/mp4" }, "screenSize": { "const": "xl" },
+                "path": { "pattern": "^public/products/[1-9][0-9]*/video/xl/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\\.mp4$" }
+              } },
+              "posters": { "$ref": "#/$defs/posters" },
+              "posterSource": { "enum": ["generated", "custom"] }
+            }
+          } }
+        }
+      },
+      {
+        "if": { "properties": { "operation": { "const": "product_image" } } },
+        "then": {
+          "properties": { "result": {
+            "additionalProperties": false,
+            "required": ["images"],
+            "properties": { "images": { "$ref": "#/$defs/images" } }
+          } }
+        }
+      },
+      {
+        "if": { "properties": { "operation": { "const": "product_video_poster" } } },
+        "then": {
+          "properties": { "result": {
+            "additionalProperties": false,
+            "required": ["posters", "posterSource"],
+            "properties": { "posters": { "$ref": "#/$defs/posters" }, "posterSource": { "const": "custom" } }
+          } }
+        }
+      }
+    ]
+  },
+  "else": {
+    "required": ["error"],
+    "not": { "required": ["result"] },
+    "if": { "properties": { "error": { "properties": { "code": { "not": { "const": "INVALID_REQUEST" } } } } } },
+    "then": { "required": ["jobId", "operation"] }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "screenSize", "width", "height", "mimeType", "bytes"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "screenSize": { "enum": ["xxs", "xs", "sm", "md", "lg", "xl", "xxl", "full"] },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "mimeType": { "enum": ["image/webp", "video/mp4"] }
+      }
+    },
+    "webp": {
+      "$ref": "#/$defs/asset",
+      "properties": {
+        "mimeType": { "const": "image/webp" },
+        "path": { "pattern": "/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\\.webp$" }
+      }
+    },
+    "sizes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xxs", "xs", "sm", "md", "lg", "xl", "xxl", "full"],
+      "properties": {
+        "xxs": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "xxs" }, "path": { "pattern": "/xxs/" } } },
+        "xs": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "xs" }, "path": { "pattern": "/xs/" } } },
+        "sm": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "sm" }, "path": { "pattern": "/sm/" } } },
+        "md": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "md" }, "path": { "pattern": "/md/" } } },
+        "lg": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "lg" }, "path": { "pattern": "/lg/" } } },
+        "xl": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "xl" }, "path": { "pattern": "/xl/" } } },
+        "xxl": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "xxl" }, "path": { "pattern": "/xxl/" } } },
+        "full": { "$ref": "#/$defs/webp", "properties": { "screenSize": { "const": "full" }, "path": { "pattern": "/full/" } } }
+      }
+    },
+    "images": {
+      "$ref": "#/$defs/sizes",
+      "patternProperties": {
+        ".*": { "properties": { "path": { "pattern": "^public/products/[1-9][0-9]*/(variants/[1-9][0-9]*/)?image/[^/]+/[^/]+$" } } }
+      }
+    },
+    "posters": {
+      "$ref": "#/$defs/sizes",
+      "patternProperties": {
+        ".*": { "properties": { "path": { "pattern": "^public/products/[1-9][0-9]*/video/[^/]+/video_poster/[^/]+$" } } }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "stage", "message", "retryable"],
+      "properties": {
+        "code": { "enum": ["INVALID_REQUEST", "INVALID_MEDIA", "UNSUPPORTED_FORMAT", "PROCESSING_BUDGET_EXCEEDED", "POSTER_FAILED", "ENCODE_FAILED", "INPUT_NOT_FOUND", "OUTPUT_CONFLICT", "STORAGE_ACCESS_DENIED", "STORAGE_FAILED", "STORAGE_UNAVAILABLE", "INTERNAL_ERROR"] },
+        "stage": { "enum": ["validate", "prepare", "download", "probe", "encode", "verify", "poster", "image", "upload", "process"] },
+        "message": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" }
+      },
+      "if": { "properties": { "code": { "const": "STORAGE_UNAVAILABLE" } } },
+      "then": { "properties": { "retryable": { "const": true } } },
+      "else": { "properties": { "retryable": { "const": false } } }
+    }
+  }
+}

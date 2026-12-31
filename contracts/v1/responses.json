@@ -1,0 +1,80 @@
+[
+  {
+    "name": "video success", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "success": true,
+      "result": {
+        "video": { "path": "public/products/42/video/xl/d02aa1f3-069c-462a-b311-b620ad332f90.mp4", "screenSize": "xl", "width": 1920, "height": 1080, "mimeType": "video/mp4", "bytes": 12400836 },
+        "posterSource": "generated",
+        "posters": {
+          "xxs": { "path": "public/products/42/video/xxs/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "xxs", "width": 76, "height": 43, "mimeType": "image/webp", "bytes": 200 },
+          "xs": { "path": "public/products/42/video/xs/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "xs", "width": 168, "height": 95, "mimeType": "image/webp", "bytes": 400 },
+          "sm": { "path": "public/products/42/video/sm/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "sm", "width": 193, "height": 109, "mimeType": "image/webp", "bytes": 500 },
+          "md": { "path": "public/products/42/video/md/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "md", "width": 238, "height": 134, "mimeType": "image/webp", "bytes": 600 },
+          "lg": { "path": "public/products/42/video/lg/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "lg", "width": 293, "height": 165, "mimeType": "image/webp", "bytes": 700 },
+          "xl": { "path": "public/products/42/video/xl/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "xl", "width": 357, "height": 201, "mimeType": "image/webp", "bytes": 800 },
+          "xxl": { "path": "public/products/42/video/xxl/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "xxl", "width": 500, "height": 281, "mimeType": "image/webp", "bytes": 1000 },
+          "full": { "path": "public/products/42/video/full/video_poster/d02aa1f3-069c-462a-b311-b620ad332f90.webp", "screenSize": "full", "width": 3840, "height": 2160, "mimeType": "image/webp", "bytes": 20000 }
+        }
+      }
+    }
+  },
+  {
+    "name": "poster only success", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "ef144074-0956-49e1-9fbe-a33014968651", "operation": "product_video_poster", "success": true,
+      "result": {
+        "posterSource": "custom",
+        "posters": {
+          "xxs": { "path": "public/products/42/video/xxs/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "xxs", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "xs": { "path": "public/products/42/video/xs/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "xs", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "sm": { "path": "public/products/42/video/sm/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "sm", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "md": { "path": "public/products/42/video/md/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "md", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "lg": { "path": "public/products/42/video/lg/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "lg", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "xl": { "path": "public/products/42/video/xl/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "xl", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "xxl": { "path": "public/products/42/video/xxl/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "xxl", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 },
+          "full": { "path": "public/products/42/video/full/video_poster/ef144074-0956-49e1-9fbe-a33014968651.webp", "screenSize": "full", "width": 40, "height": 80, "mimeType": "image/webp", "bytes": 200 }
+        }
+      }
+    }
+  },
+  {
+    "name": "variant image success", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "f174af18-261c-4c54-9413-b56e612803ac", "operation": "product_image", "success": true,
+      "result": { "images": {
+        "xxs": { "path": "public/products/42/variants/9/image/xxs/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "xxs", "width": 76, "height": 38, "mimeType": "image/webp", "bytes": 200 },
+        "xs": { "path": "public/products/42/variants/9/image/xs/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "xs", "width": 168, "height": 84, "mimeType": "image/webp", "bytes": 400 },
+        "sm": { "path": "public/products/42/variants/9/image/sm/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "sm", "width": 193, "height": 97, "mimeType": "image/webp", "bytes": 500 },
+        "md": { "path": "public/products/42/variants/9/image/md/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "md", "width": 238, "height": 119, "mimeType": "image/webp", "bytes": 600 },
+        "lg": { "path": "public/products/42/variants/9/image/lg/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "lg", "width": 293, "height": 147, "mimeType": "image/webp", "bytes": 700 },
+        "xl": { "path": "public/products/42/variants/9/image/xl/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "xl", "width": 357, "height": 179, "mimeType": "image/webp", "bytes": 800 },
+        "xxl": { "path": "public/products/42/variants/9/image/xxl/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "xxl", "width": 500, "height": 250, "mimeType": "image/webp", "bytes": 1000 },
+        "full": { "path": "public/products/42/variants/9/image/full/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "full", "width": 600, "height": 300, "mimeType": "image/webp", "bytes": 10000 }
+      } }
+    }
+  },
+  {
+    "name": "processing failure", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "jobId": "d02aa1f3-069c-462a-b311-b620ad332f90", "operation": "product_video", "success": false,
+      "error": { "code": "PROCESSING_BUDGET_EXCEEDED", "stage": "encode", "message": "Video exceeds the processing budget.", "retryable": false }
+    }
+  },
+  {
+    "name": "malformed request failure", "valid": true,
+    "payload": {
+      "schemaVersion": 1, "success": false,
+      "error": { "code": "INVALID_REQUEST", "stage": "validate", "message": "Request does not match the v1 contract.", "retryable": false }
+    }
+  },
+  {
+    "name": "missing image sizes", "valid": false,
+    "payload": {
+      "schemaVersion": 1, "jobId": "f174af18-261c-4c54-9413-b56e612803ac", "operation": "product_image", "success": true,
+      "result": { "images": {
+        "full": { "path": "public/products/42/variants/9/image/full/f174af18-261c-4c54-9413-b56e612803ac.webp", "screenSize": "full", "width": 600, "height": 300, "mimeType": "image/webp", "bytes": 10000 }
+      } }
+    }
+  }
+]

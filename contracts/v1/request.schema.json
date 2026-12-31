@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product media invocation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "jobId", "operation", "productId", "source"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "jobId": { "type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$" },
+    "operation": { "enum": ["product_video", "product_image", "product_video_poster"] },
+    "productId": { "$ref": "#/$defs/id" },
+    "variantId": { "$ref": "#/$defs/id" },
+    "source": { "$ref": "#/$defs/object" },
+    "poster": {
+      "$ref": "#/$defs/object",
+      "properties": { "key": { "pattern": "/poster\\.([jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[bB][mM][pP]|[wW][eE][bB][pP])$" } }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "operation": { "const": "product_video" } } },
+      "then": {
+        "not": { "required": ["variantId"] },
+        "properties": { "source": { "properties": { "key": { "pattern": "/source\\.[mM][pP]4$" } } } }
+      },
+      "else": {
+        "not": { "required": ["poster"] },
+        "if": { "properties": { "operation": { "const": "product_image" } } },
+        "then": { "properties": { "source": { "properties": { "key": { "pattern": "/source\\.([jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[bB][mM][pP])$" } } } } },
+        "else": {
+          "not": { "required": ["variantId"] },
+          "properties": { "source": { "properties": { "key": { "pattern": "/source\\.([jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[bB][mM][pP]|[wW][eE][bB][pP])$" } } } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "integer", "minimum": 1, "maximum": 9223372036854775807 },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "versionId"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^staging/products/[1-9][0-9]*/[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}/(source|poster)\\.[A-Za-z0-9]+$" },
+        "versionId": { "type": "string", "maxLength": 1024, "pattern": "^[!-~]+$", "not": { "const": "null" } }
+      }
+    }
+  },
+  "$comment": "The processor also rejects duplicate fields and verifies the literal productId and jobId in each key, which JSON Schema cannot compare to sibling values. IDs use JSON integer tokens."
+}
