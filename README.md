@@ -30,7 +30,7 @@ Uploads use `If-None-Match: *`, then confirm each object's fingerprint, MIME typ
 
 ## Development and container verification
 
-Requires Go 1.26 or newer on Linux and Docker Buildx. No native tooling is required for the default Go suite. The `verify` image stage runs generated media tests and a versioned-read/conditional-write replay test against a loopback S3 stub using the release image's native libraries.
+Requires Go 1.27.5 or newer on Linux and Docker Buildx. No native tooling is required for the default Go suite. The `verify` image stage runs generated media tests and a versioned-read/conditional-write replay test against a loopback S3 stub using the release image's native libraries.
 
 ```sh
 go test ./...

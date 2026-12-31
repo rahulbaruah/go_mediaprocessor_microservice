@@ -35,7 +35,7 @@ One Go Lambda processes one Laravel product upload from private, versioned S3 in
 - Implemented: v1 schemas, typed Lambda handler, versioned S3 storage, all three media workflows, resource controls and pinned-base amd64 build.
 - Verified locally: Go contract/workflow/storage tests, native FFmpeg/libvips fixtures, partial-upload replay through the AWS SDK against a loopback S3 stub, and emulator responses for invalid requests and insufficient `/tmp` space.
 - Pending release gate: authenticated staging invocation, deployed latency/memory/disk benchmarking and admission tuning, alias rollback, and Laravel caller rollout. No staging deployment is implied by the local build.
-- Release blocker (checked 2026-12-31): the host's AWS CLI authenticates as `arn:aws:iam::184549082225:user/rahul` (ap-south-1). That account holds unrelated workloads (`xerp-*`, `xcraft-*`, backups) and no media-processor ECR repo, bucket, role or function. IAM introspection (`ListAttachedUserPolicies`, `SimulatePrincipalPolicy`) is denied, so role-creation rights are unknown. Nothing was created; an owner must approve a dedicated staging account/prefix, execution role and cost before running the release gate.
+- Release blocker (checked 2026-12-31): the host AWS environment has no media-processor ECR repository, staging bucket, execution role or Lambda function. IAM introspection for role creation is denied. Nothing was created; an owner must approve a dedicated staging account/prefix, execution role and cost before running the release gate.
 
 ## Documentation
 
